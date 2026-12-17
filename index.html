@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Neon Blocks — Tetris touch-friendly, installabile e giocabile offline.">
+  <title>Neon Blocks — Tetris</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▦</span><div><h1>NEON BLOCKS</h1><p>ARCADE • TETRIS</p></div></div>
+      <button id="installBtn" class="install-btn" hidden>＋ Installa</button>
+    </header>
+
+    <section class="game-layout" aria-label="Area di gioco">
+      <div class="board-wrap">
+        <div class="board-head"><span>CAMPO</span><span id="status">PRONTO</span></div>
+        <canvas id="board" width="300" height="600" aria-label="Campo di gioco Tetris"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-kicker">ARCADE MODE</div>
+            <h2 id="overlayTitle">Pronto?</h2>
+            <p id="overlayText">Allinea i blocchi, completa le righe e scala il punteggio.</p>
+            <button id="startBtn" class="primary-btn">GIOCA</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="stat"><span>PUNTEGGIO</span><strong id="score">0</strong></div>
+        <div class="stat-row">
+          <div class="stat"><span>RECORD</span><strong id="best">0</strong></div>
+          <div class="stat"><span>LIVELLO</span><strong id="level">1</strong></div>
+        </div>
+        <div class="next-card"><span>PROSSIMO</span><canvas id="next" width="120" height="100"></canvas></div>
+        <div class="side-actions">
+          <button id="pauseBtn" class="secondary-btn">Ⅱ PAUSA</button>
+          <button id="restartBtn" class="secondary-btn">↻ RICOMINCIA</button>
+        </div>
+        <p class="hint">Suggerimento: usa i pulsanti touch oppure scorri sul campo.</p>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="Comandi touch">
+      <div class="control-row movement">
+        <button class="control-btn" data-action="left" aria-label="Sposta a sinistra">←</button>
+        <button class="control-btn" data-action="down" aria-label="Discesa rapida">↓</button>
+        <button class="control-btn" data-action="right" aria-label="Sposta a destra">→</button>
+      </div>
+      <div class="control-row">
+        <button class="control-btn rotate" data-action="rotate" aria-label="Ruota">↻ <small>RUOTA</small></button>
+        <button class="control-btn drop" data-action="drop" aria-label="Caduta istantanea">⇊ <small>DROP</small></button>
+      </div>
+    </section>
+    <footer>NEON BLOCKS <span>•</span> Un classico, in tasca.</footer>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
